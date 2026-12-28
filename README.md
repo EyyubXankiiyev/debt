@@ -8,7 +8,6 @@ The starter accounts are configured in `users.js`:
 
 | Username | Password | Role |
 |---|---|---|
-| `eyyub` | `Ayyub2009` | Admin |
 | `tung` | `tung123` | Member |
 | `uncle` | `uncle123` | Member |
 | `time` | `time123` | Member |
