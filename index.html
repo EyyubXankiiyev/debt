@@ -138,6 +138,17 @@ function loadLocalData(){
   members=[...profileMap.values()];
   // Keep the full debt list in storage; members only see transactions involving their account.
   allRecords=savedRecords.map(r=>({...r,amount:Number(r.amount)||0,paid:!!r.paid,currency:r.currency||'CNY'}));
+  // Import the five records supplied in the user's screenshot exactly once.
+  const screenshotDebts=[
+    {id:'screenshot_20261228_01',fromId:'uncle',toId:'eyyub',amount:68,currency:'CNY',item:'Robot+agent',reason:'Robot+agent',paid:false,createdAt:'2026-12-28T00:00:00.000Z',updatedAt:'2026-12-28T00:00:00.000Z'},
+    {id:'screenshot_20261228_02',fromId:'tung',toId:'eyyub',amount:104,currency:'CNY',item:'trashcan+robot+agent',reason:'trashcan+robot+agent',paid:false,createdAt:'2026-12-28T00:01:00.000Z',updatedAt:'2026-12-28T00:01:00.000Z'},
+    {id:'screenshot_20261228_03',fromId:'time',toId:'eyyub',amount:104,currency:'CNY',item:'trashcan+robot+agent',reason:'trashcan+robot+agent',paid:false,createdAt:'2026-12-28T00:02:00.000Z',updatedAt:'2026-12-28T00:02:00.000Z'},
+    {id:'screenshot_20261228_04',fromId:'uncle',toId:'time',amount:864,currency:'CNY',item:'robot',reason:'paid 100 in cash already',paid:false,createdAt:'2026-12-28T00:03:00.000Z',updatedAt:'2026-12-28T00:03:00.000Z'},
+    {id:'screenshot_20261228_05',fromId:'eyyub',toId:'time',amount:964.20,currency:'CNY',item:'robot',reason:'robot',paid:false,createdAt:'2026-12-28T00:04:00.000Z',updatedAt:'2026-12-28T00:04:00.000Z'}
+  ];
+  const existingIds=new Set(allRecords.map(r=>r.id));
+  const missingScreenshotDebts=screenshotDebts.filter(r=>!existingIds.has(r.id));
+  if(missingScreenshotDebts.length)allRecords=[...missingScreenshotDebts,...allRecords];
   records=isAdmin()?allRecords:allRecords.filter(r=>r.fromId===authUser?.id||r.toId===authUser?.id);
   saveLocalData();
   if(currentProfile){currentProfile=members.find(m=>m.id===authUser.id)||currentProfile;currentRole=currentProfile.role;}
